@@ -1,18 +1,10 @@
-# specflow
+# Specflow
 
-A lightweight spec-driven development flow that runs as a single command.
+Deliver a requirement with acceptance evidence, tests and affected documentation. Small fixes can stay inline. Features get a spec, significant design choices add a plan, and long or explicitly tracked deliveries add raw input and a state log. Ask for a full session to retain the complete trail.
 
-The trunk — **requirement → spec → plan → develop** — runs inline in the main agent. `develop` is a complete delivery: it codes, tests, and syncs project-level docs in one step. On top of the trunk sits a single enhancement-judgement step that decides whether to dispatch optional review sub-agents (`spec-review`, `plan-review`, `develop-review`); each review feeds its opinions back to the matching trunk step, which decides on its own whether to improve before continuing.
+Resume from an existing directory, including a PRD handoff or a legacy raw `requirement.md`. Existing requirements stay intact. Independent review is available for consequential decisions and mandatory when explicitly requested.
 
-See [SKILL.md](./SKILL.md) for the full step-by-step specification.
-
-## Positioning
-
-`ss-specflow` is a structured but low-ceremony development flow: a requirement → spec → plan → develop trunk with optional quality reviews. It enforces the boring-but-load-bearing steps — clarifying the requirement, structuring it, sketching a plan, then implementing with tests and doc sync — without heavy machinery, so the common case stays fast and readable.
-
-## Why leaner
-
-The trunk always runs inline. Reviews are dispatched as sub-agents only when a quick enhancement judgement says they're worth it, and they merely **feed opinions back** — each trunk step decides for itself whether to act, with no forced acceptance, no complexity matrix, and no fix-loop counters. Less to read, less to obey, same core discipline.
+See [SKILL.md](./SKILL.md) for the record and recovery rules.
 
 ## Install
 
