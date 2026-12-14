@@ -58,6 +58,24 @@ Each skill installs on its own. Edit shared SDD rules in `ss-sdd/SKILL.md` and r
 
 See [regression checks](evals/README.md) for package validation and model comparisons.
 
+## Package the skills
+
+Run `make package` from the repository root with Git, Make and Python 3.8+.
+The build reads the committed plugin manifests and skill directories at `HEAD`.
+Commit any skill changes you want included first.
+
+```sh
+make package
+(cd dist && shasum -a 256 -c *.zip.sha256)
+make package REV=HEAD VERSION=1.0.0-rc1 DIST=build
+```
+
+The default output is `dist/sequencestream-<version>.zip` and its `.sha256` checksum.
+The ZIP contains `manifest.json` and each registered skill under `skills/<name>/`.
+Skills inherit the shared plugin version. `VERSION` overrides only the bundle version.
+Use `REV` to select a commit, tag or branch and `DIST` to change the output directory.
+Run `make clean` with the same `DIST` to remove the release archives and checksums.
+
 ## Maintaining the plugin
 
 Keep each skill in its existing top-level directory. Add new skill paths to the `skills` arrays in [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.codex-plugin/plugin.json](.codex-plugin/plugin.json). Bump both versions together for each release. Run `python3 evals/test_contracts.py` and `claude plugin validate .` before publishing.
