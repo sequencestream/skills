@@ -1,8 +1,11 @@
 """Static packaging and cross-skill invariants. Run from repository root."""
 
 import csv
+import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 
 import yaml
@@ -62,6 +65,26 @@ class Contracts(unittest.TestCase):
         text = (ROOT / "ss-skill-improver/references/rubric.md").read_text()
         rows = re.findall(r"^\| (\d+) \|", text, re.M)
         self.assertEqual(list(map(int, rows)), list(range(1, 23)))
+
+    def test_architecture_prompts(self):
+        # Echo requests to verify that the adapter never sees the grading key.
+        command = [sys.executable, "evals/probe.py", "--model", "echo",
+                   "--responses-for", "ss-architecture", "--", sys.executable,
+                   "-u", "-c", "import sys\nfor line in sys.stdin: sys.stdout.write(line)"]
+        with (ROOT / "evals/cases.csv").open() as source:
+            scenarios = {c["id"]: c["scenario"] for c in csv.DictReader(source)
+                         if c["skill"] == "ss-architecture"}
+        for revision in ("none", "working"):
+            result = subprocess.run(command[:2] + ["--revision", revision] + command[2:],
+                                    cwd=ROOT, text=True, capture_output=True, check=True,
+                                    timeout=15)
+            rows = [json.loads(line) for line in result.stdout.splitlines()]
+            self.assertEqual([r["case"] for r in rows], list(scenarios))
+            entry = read("ss-architecture") if revision == "working" else ""
+            for row in rows:
+                expected = (entry + "\n\n" + scenarios[row["case"]]).strip()
+                self.assertEqual(row["response"], expected)
+                self.assertNotIn("passed", row)
 
     def test_cases(self):
         with (ROOT / "evals/cases.csv").open() as source:
