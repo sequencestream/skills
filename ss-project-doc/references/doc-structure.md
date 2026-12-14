@@ -24,7 +24,7 @@ doc/
 │   │   └── deprecated/        #     Deprecated/superseded ADRs
 │   └── domain-dependency.md    #   (recommended) Domain dependency map & topology
 │
-├── api/                       # (recommended) API contracts
+├── api/                       # (required for exposed APIs) API contracts
 │   └── <group>/               #   Grouped by business group
 │       └── <name>-api.yaml    #     OpenAPI 3.x contract
 │
@@ -38,7 +38,7 @@ doc/
 │       └── <domain>/       #   One domain per directory (kebab-case)
 │           ├── <domain>.md             #   (required) Domain document — metadata header + business behavior (WHAT), quarterly stable
 │           ├── <domain>-design.md       #   (required) Technical design (HOW)
-│           ├── <domain>-models.md       #   (recommended) Entity/data catalog — single source for entity structure
+│           ├── <domain>-models.md       #   (required) Entity/data catalog — single source for entity structure
 │           ├── <domain>-test.md    #   (recommended) Test scenarios
 │           ├── features/       #   (optional) Feature Documents — iteration-level
 │           │   └── <domain>-<feature>.md #     One file per feature (kebab-case)
@@ -67,7 +67,7 @@ Each domain directory follows a standard template:
 | `<group>-overview.md` | **Yes** | All | Group scope, domain index, shared context |
 | `<domain>.md` | **Yes** | PM, QA, Developers | **Domain document.** Metadata header (owner, status, dependencies) + business behavior: core entities, universal rules, invariants, states |
 | `<domain>-design.md` | **Yes** | Developers, Architects | State machine, API design, tech choices, NFR (references `<domain>-models.md` for entity structure) |
-| `<domain>-models.md` | Recommended | Developers, Architects | **Single source** for entity definitions, attributes, types, relationships |
+| `<domain>-models.md` | **Yes** | Developers, Architects | **Single source** for entity definitions, attributes, types, relationships |
 | `features/<domain>-<feature>.md` | Optional | PM, QA, Developers | **Feature document.** Feature-specific flows, acceptance criteria, edge cases |
 | `<domain>-test.md` | Recommended | QA | Test scenarios, edge cases, data setup |
 | `artifacts/` | Optional | All | Sequence diagrams, ERDs, prototypes, research notes |
@@ -124,4 +124,4 @@ doc/
             └── <domain>-models.md
 ```
 
-All other directories (features/, non-functional/, adr/, shared/, etc.) can be added incrementally as the project grows.
+Include API contracts for exposed APIs even in small projects. Other directories (features/, non-functional/, adr/, shared/, etc.) can be added incrementally as the project grows.

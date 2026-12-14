@@ -2,7 +2,7 @@
 
 A lightweight, checkpoint-driven skill for high-input, multi-turn coding tasks.
 
-The model drives progress — decomposing, exploring, and advancing on its own — while the human stays in control through a minimal spec, restatement, checkpoints, approvals, evidence-based validation, and reverse sync.
+The model drives progress — decomposing, exploring, and advancing on its own — while the human stays in control through a risk-based checkpoint, approvals, evidence-based validation, and reverse sync.
 
 See [`SKILL.md`](./SKILL.md) for the full skill definition.
 
@@ -20,24 +20,8 @@ skilladmin install https://github.com/sequencestream/skills/ss-sdd
 /ss-sdd implement OAuth refresh in the auth middleware
 ```
 
-Claude Code will then follow the SDD loop:
+The checkpoint combines the goal, risks and acceptance evidence. Approve the proposed scope and approach before implementation. Existing approval counts. Authorized spelling fixes can proceed directly unless you request review.
 
-1. **Restate** — confirms its understanding of the task.
-2. **Spec** — writes a minimal spec to `changes/<YYYY>/<MM>/<DD>/...` (or a path you specify).
-3. **Checkpoint** — surfaces goal, next steps, risks, and how it will validate.
-4. **Approval** — waits for your go-ahead before editing code.
-5. **Execute** — implements the change.
-6. **Reverse Sync** — writes change log, validation results, and resume anchor back into the spec.
+For longer tasks, resume from `spec.md` in a supplied session or under `changes/`. Legacy hints `zero`, `fast`, `standard` and `deep` still work. Risk takes precedence over size.
 
-> Before requesting approval, the model runs a **Spec Self-Check** across completeness, consistency, testability, unambiguity, and feasibility — exposing any gap rather than proceeding silently.
-
-### Pick a depth
-
-| Depth | When to use |
-|-------|-------------|
-| `zero` | Typo fixes, log lines, single-value config tweaks. No spec, just do it. |
-| `fast` | 1–3 sentence micro-spec, then approval, then edit. |
-| `standard` | Default. 2+ files, normal features and bug fixes, persisted spec. |
-| `deep` | Ambiguous requirements, architecture changes, unknown root causes. |
-
-You can hint the depth in your prompt (`/ss-sdd fast: rename FooBar → Foo`) or let the model pick.
+Use `/ss-sdd-auto` for autonomous work or `/ss-specflow` for a resumable delivery workflow. Each command installs independently.

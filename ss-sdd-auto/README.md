@@ -15,5 +15,7 @@ skilladmin install https://github.com/sequencestream/skills/ss-sdd-auto
 ## Use
 
 ```
-/ss-sdd-auto implement OAuth refresh in the auth middleware 
+/ss-sdd-auto implement OAuth refresh in the auth middleware
 ```
+
+The checkpoint records intent and evidence without requesting routine approval. High-risk operations, unresolved intent and scope changes still require specific authorization. Use `/ss-sdd` for an interactive checkpoint. Both install independently.

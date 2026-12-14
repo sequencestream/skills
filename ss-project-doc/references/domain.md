@@ -28,7 +28,7 @@ Open the file with a short metadata block (5–10 lines):
 ## Principles
 
 - **Business language only.** Describe what, not how. No SQL, no API methods, no implementation details.
-- **Stay at the altitude code can't reach.** Describe intent, invariants, and boundaries — not step-by-step logic. Before writing a rule, ask "could the reader get this from the code?" If yes, link to the code instead of restating it.
+- **Stay at the altitude code can't reach.** Describe intent, invariants, and boundaries — not step-by-step logic. Before writing a rule, ask "could the reader get this from the code?" If yes, omit the implementation detail and any source link.
 - **One document per bounded context.** If a domain's concerns are large enough to split, it should be two domains.
 - **Entities stay conceptual here.** Name entities and their business meaning; structural detail (attributes, types, relationships) is owned by `<domain>-models.md`. Don't restate the schema.
 - **Rules are referenceable.** Assign stable IDs to business rules so feature documents and test cases can reference them without duplication.
