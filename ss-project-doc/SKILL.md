@@ -59,7 +59,7 @@ Each trigger maps to a short procedure. Read the listed references from `referen
 | Trigger | Read | Create / update | Note |
 |---|---|---|---|
 | Init docs | `doc-structure.md`, `constitution.md` | `project.md`, `constitution.md`, `glossary.md`, minimal `domains/` | Start from the "When to Simplify" minimal set |
-| Add a domain | `doc-structure.md`, `domain.md`, `domain-design.md` | `<group>/<domain>/` + `<domain>.md`, `<domain>-design.md`, `<domain>-models.md` | `<domain>.md`=WHAT, design=HOW, models=entities |
+| Add a domain | `doc-structure.md`, `domain.md`, `domain-design.md`, `rules.md` | Update `domains/<group>/<group>-overview.md` and `domains/<group>/<domain>/` + `<domain>.md`, `<domain>-design.md`, `<domain>-models.md` | `<domain>.md`=WHAT, design=HOW, models=entities |
 | Add a feature | `feature-doc.md` | `domains/<group>/<domain>/features/<domain>-<feature>.md` | Reference `<domain>.md`, never restate it |
 | Add a flow | `doc-structure.md` | `flows/flow-<scenario>.md` + update `flows/flows.md` | Cross-domain flows & steps; reference domain rules by ID |
 | Create an ADR | `adr.md` | `architecture/adr/NNNN-title.md` | Present draft for human review; write only after explicit approval. Zero-padded sequential number |
@@ -87,7 +87,7 @@ Read these files for detailed guidance on each aspect of document management:
 After creating or updating any document, verify:
 
 1. All required sections from the template are present.
-2. Check domain completeness against `references/rules.md`. Keep design decisions and contracts, omit source links, code and SQL schemas.
+2. For affected domains, check completeness against `references/rules.md`. Keep design decisions and contracts, omit source links, code and SQL schemas.
 3. Referenced files exist and paths are correct.
 
 Fix any issues before reporting completion. If a bundled template is missing, report the missing path and pause affected writes. Create missing project documents only within scope using available templates. If the user's request is unclear, ask for clarification rather than guessing the structure.

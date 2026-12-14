@@ -24,3 +24,5 @@ Use `ss-prd` for product decisions and `ss-project-doc` for durable project know
 To hand off from PRD, pass the change directory to Specflow. Keep verbatim `requirement-raw.md` and structured `requirement.md` intact. Specflow owns `spec.md`, optional `plan.md` and the full-session `state.md`. Existing raw-only `requirement.md` sessions remain readable.
 
 Each skill installs on its own. Edit shared SDD rules in `ss-sdd/SKILL.md` and run `python3 scripts/sync_sdd.py` to refresh the autonomous copy. Edit each command's policy above the shared section.
+
+See [regression checks](evals/README.md) for package validation and model comparisons.

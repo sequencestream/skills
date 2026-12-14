@@ -2,7 +2,7 @@
 
 Group findings into exactly these three buckets. Always emit all three sections, even if a bucket is empty (say "none" in that case).
 
-**A. What the skill does well** — call out strengths so they survive the rewrite. Quote evidence; a strength without an excerpt is hearsay and easy to delete by accident in Step 4.
+**A. What the skill does well** — call out strengths so they survive the rewrite. Quote evidence; a strength without an excerpt is hearsay and easy to delete during revision.
 
 ```markdown
 - <strength> — Row #N
