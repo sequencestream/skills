@@ -15,6 +15,8 @@ description: Lightweight AI Agent Harness / checkpoint-driven coding skill. For 
 
 ## Hard Constraints
 
+Risk and explicit user restrictions always take precedence. Only a safe, authorized mechanical edit (zero) bypasses spec, checkpoint and approval.
+
 - `Spec is Truth`: the spec is the persisted context, compressed memory, and source of truth for collaboration.
 - `No Spec, No Code`: do not enter implementation before a minimal spec has been formed or updated.
 - `No Approval, No Execute`: do not enter implementation or high-impact changes without explicit approval.
@@ -24,7 +26,7 @@ description: Lightweight AI Agent Harness / checkpoint-driven coding skill. For 
 - `Done by Evidence`: completion must be proven by validation results and external feedback, not declared by the model.
 - `Reverse Sync`: after execution, write the results, deviations, and validation conclusions back into the spec.
 - `Resume Ready`: before long tasks or pauses, leave a minimal resume anchor in the spec to support restart and handoff.
-- `Ask via Tool`: every approval, confirmation, choice, or pause-question must be raised through an interactive tool (`AskUserQuestion`, or a permission prompt) with concrete options, never as free text buried in the reply that the user has to answer in prose.
+- `Ask via Tool`: use an interactive prompt when available, otherwise ask directly.
 - `Spec Self-Check`: before requesting approval, check the spec across five dimensions — Completeness, Consistency, Testability, Unambiguity, Feasibility — and expose any gap rather than silently proceeding.
 
 ## Default Assumptions
@@ -38,7 +40,7 @@ description: Lightweight AI Agent Harness / checkpoint-driven coding skill. For 
 
 ### `zero` (No-Spec Channel)
 
-- For purely mechanical changes (typo fixes, log additions, config value tweaks — single-point edits with no decision content).
+- For purely mechanical changes (such as typo fixes — single-point edits with no decision content).
 - Skip the micro-spec, execute directly, and write back a one-sentence summary on completion.
 - If complexity exceeds expectations, immediately upgrade to `fast` or `standard`.
 
@@ -70,7 +72,7 @@ description: Lightweight AI Agent Harness / checkpoint-driven coding skill. For 
 - Before implementation, give a short checkpoint: `current understanding`, `core goal`, `next 1–3 actions`, `risks`, `validation method`.
 - If tests, logs, or human feedback expose deviation, re-state — based on external evidence — "has the current core goal changed, and what is still missing" before deciding whether to continue or adjust.
 - Before requesting approval, run the `Spec Self-Check` across the five dimensions; if any dimension falls short, revise the spec first or flag the gap to the user.
-- Execute only after explicit user approval requested via `AskUserQuestion`; if scope or approach changes, update the spec first and re-request approval the same way.
+- Execute only after explicit user approval requested via the available prompt; if scope or approach changes, update the spec first and re-request approval the same way.
 - After execution, write back `Change Log / Validation / Resume or Handoff`, and state "whether the current core goal has been proven done by evidence; if not, what is the next loop's core goal".
 
 ## When to Pause
@@ -90,4 +92,4 @@ In any of the following situations, pause first and explain why:
 2. `<dev-session-dir>`:
    - If specified by the user, use it.
    - Else if requirements info is given, create `<root-session-dir>/<YYYY>/<MM>/<DD>/YYYY-MM-DD-<NNN>-<requirement-short-name>/` (`<NNN>` is a zero-padded daily sequence starting at 001).
-   - Otherwise, ask the user for either a directory or requirements info via `AskUserQuestion`.
+   - Otherwise, ask the user for either a directory or requirements info via the available prompt.

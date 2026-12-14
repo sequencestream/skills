@@ -36,7 +36,7 @@ All product design documents are maintained under `<prd-dir>/`:
                     ├── pages-module-<module-name>.md  # Overview of page files under this module
                     └── <NNN>-<page-name>.md
 
-<changes-dir>    # Change records, default changes/
+<changes-dir>    # Change records, configured or supplied by the user
 └── <YYYY>/
     └── <MM>/
         └── <DD>/

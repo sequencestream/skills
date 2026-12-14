@@ -12,7 +12,7 @@ Run a lightweight spec-driven flow. The **trunk** runs inline; a single **enhanc
 1. Resolve `<root-doc-dir>` (user-specified, else check `specs/`, then `doc/`) and `<root-session-dir>` (user-specified, else `changes/`).
 2. Resolve `<session-dir>`:
    - If the user specifies one, use it.
-   - Else if the user supplies a requirement, create `<root-session-dir>/<YYYY>/<MM>/<DD>/YYYY-MM-DD-<NNN>-<requirement-short-name>/` (`<NNN>` = zero-padded daily sequence from 001) and write the raw requirement to `<session-dir>/requirement.md`.
+   - Else if the user supplies a requirement, create `<root-session-dir>/<YYYY>/<MM>/<DD>/YYYY-MM-DD-<NNN>-<requirement-short-name>/` (`<NNN>` = zero-padded daily sequence from 001) and write the raw requirement to `<session-dir>/requirement-raw.md`.
    - Else ask the user for one of the two.
 3. Run the trunk in order: requirement → spec → plan → develop. After the `spec` and `plan` steps, hit the **enhancement judgement** to decide whether to dispatch the matching review sub-agent; after `develop`, optionally dispatch `develop-review`.
 4. As each step (and any review) finishes, append one line to `<session-dir>/state.md` (see [State Tracking](#state-tracking)) so progress is recorded for resume.
@@ -22,7 +22,8 @@ Run a lightweight spec-driven flow. The **trunk** runs inline; a single **enhanc
 
 | File | Produced by | Holds what |
 | --- | --- | --- |
-| `requirement.md` | requirement | The user's **raw requirement** verbatim (plus clarifying Q&A), unprocessed. |
+| `requirement-raw.md` | requirement | Verbatim input. |
+| `requirement.md` | PRD | Structured product requirements when available. Preserve legacy raw files in place. |
 | `spec.md` | spec | **Persisted source of truth**. Describes what, not how. See positioning below. |
 | `plan.md` | plan | **The bridge from what to how** (technical solution). See positioning below. |
 | `state.md` | every step | **Resume log**: one line per step (and review) with status + timestamp. See [State Tracking](#state-tracking). |
@@ -53,12 +54,12 @@ requirement -> spec --(judge?)--> plan --(judge?)--> develop --(judge?)--> done
 
 ### Dispatching review sub-agents
 
-Dispatch via the `Agent` tool with `subagent_type` set to `general-purpose`. The prompt must be self-contained: the role, the actual path(s) of the file(s) to review (substituted, not a placeholder), that step's core principles, and an instruction to "return opinions consumable by the matching step (format is your call); do not edit the trunk files directly." After it returns, the trunk step decides how to apply them.
+Use an available independent reviewer when permitted. If unavailable, disclose the gap and pause if required. The prompt must be self-contained: the role, the actual path(s) of the file(s) to review (substituted, not a placeholder), that step's core principles, and an instruction to "return opinions consumable by the matching step (format is your call); do not edit the trunk files directly." After it returns, the trunk step decides how to apply them.
 
 ## Core Principles per Step
 
 **requirement** — capture the raw requirement faithfully.
-- Append clarifying Q&A to `requirement.md`; on unclear points ask and offer options.
+- Record clarifications in `spec.md`; on unclear points ask and offer options.
 - **Don't assume, don't hide confusion, surface trade-offs** — present competing interpretations rather than picking silently.
 
 **spec** — turn the raw requirement into a structured one.

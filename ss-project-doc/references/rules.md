@@ -7,7 +7,7 @@
 | Domain groups | kebab-case | `commerce`, `platform`, `fulfillment` |
 | Domain directories | kebab-case | `order-management`, `user-auth` |
 | Group overview files | `<group>-overview.md` | `commerce-overview.md` |
-| Feature document files | `<feature>.md` | `order-cancel.md` |
+| Feature document files | `<domain>-<feature>.md` | `order-cancel.md` |
 | ADR files | `NNNN-kebab-title.md` | `0001-use-postgres-for-primary-db.md` |
 | YAML API contracts | `api/<group>/<name>-api.yaml` | `api/commerce/order-api.yaml` |
 | Other markdown files | kebab-case | `domain-dependency.md` |
@@ -107,7 +107,7 @@ Each domain document opens with a lightweight metadata block documenting identit
 
 | Excuse | Rebuttal |
 |---|---|
-| "This is a small project, the full structure is overkill" | Start with the minimal subset. But every domain still needs `<domain>.md` and `<domain>-design.md`. |
+| "This is a small project, the full structure is overkill" | Start with the minimal subset. But every domain still needs `<domain>.md`, `<domain>-design.md` and `<domain>-models.md`. |
 | "Glossary is obvious, we all know what this means" | If a term appears in more than one domain, add it. Onboarding new team members depends on this. |
 | "ADRs slow us down" | A one-paragraph ADR is faster than explaining the same decision six times to six people. |
 | "Documenting the exact logic here makes the document complete" | If the reader can recover it from the code, the code owns it. Restating logic only creates a second copy that drifts. Document captures intent/constraints code can't express. |

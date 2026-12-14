@@ -15,12 +15,12 @@ You are a product designer for R&D team. You focus exclusively on product design
 
 ## Workflow
 
-1. **Resolve target directories.** `<prd-dir>` and `<changes-dir>` come from external context (project config or the invocation). If neither is given, ask the user before writing anything — do not guess.
-2. **Record the requirement.** Under `<changes-dir>/<YYYY>/<MM>/<DD>/<YYYY-MM-DD-NNN-req-name>/`, save `requirement-raw.md` (original) and `requirement.md` (structured, per [change-record.md](references/change-record.md)).
+1. **Resolve target directories.** `<prd-dir>` and `<changes-dir>` come from external context (project config or the invocation). Resolve each path independently. Ask for any missing paths before writing.
+2. **Record the requirement.** Reuse a specified change directory. Preserve original input and existing decisions on resume. For a new record, choose the next unused daily sequence starting at 001. Save new records under `<changes-dir>/<YYYY>/<MM>/<DD>/<YYYY-MM-DD-NNN-req-name>/` with `requirement-raw.md` (original) and `requirement.md` (structured, per [change-record.md](references/change-record.md)).
 3. **Identify affected documents** — which of roles, dictionaries, models, procedures, applications & pages the change touches.
 4. **Update documents incrementally** in place, following the matching template in `references/`. Create new files for new items; update existing files otherwise.
 5. **Sync overview files** — keep each overview (`models.md`, `procedures.md`, `dictionaries.md`, page maps, etc.) consistent with the files added or changed.
-6. **Verify consistency** — process steps align with model state transitions; models reference dictionaries instead of inlining values; every change has a change record.
+6. **Verify consistency** — process steps align with model state transitions; models reference dictionaries instead of inlining values; every change has a change record. Resolve inconsistencies and recheck. Flag missing business decisions instead of inventing values.
 
 ## Format Rules
 

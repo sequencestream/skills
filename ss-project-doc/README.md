@@ -3,7 +3,7 @@
 **project-doc** defines and maintains the project-level documentation using a structured, DDD-aligned directory layout.
 
 This skill enforces:
-- **Separation of concerns**: doc.md (what), design.md (how), api/ (contracts)
+- **Separation of concerns**: `<domain>.md` (behavior), `<domain>-design.md` (design), `<domain>-models.md` (entities), api/ (contracts)
 - **Single source of truth**: `doc/` for current state, `archived/` for deprecated content
 - **Consistency across domains**: every domain follows the same document structure
 
