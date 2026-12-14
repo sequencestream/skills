@@ -1,6 +1,6 @@
 # Skill Improver
 
-Improve your skill. Scores the target across name, description, scope, clarity, examples, safety, and progressive disclosure. Default behavior audits and lists improvements; rewriting only after user approval.
+Audits existing skills against 22 criteria, including unnecessary instructions and model-dependent assumptions. Scores the target across name, description, scope, clarity, examples, safety, and progressive disclosure. Default behavior audits and lists improvements; rewriting only after user approval.
 
 See [`SKILL.md`](./SKILL.md) for the full skill definition.
 
