@@ -1,0 +1,23 @@
+{
+  "name": "skills",
+  "version": "1.0.0",
+  "description": "Seven SequenceStream skills for product requirements, architecture, documentation, implementation and skill review.",
+  "skills": [
+    "./ss-architecture",
+    "./ss-prd",
+    "./ss-project-doc",
+    "./ss-sdd",
+    "./ss-sdd-auto",
+    "./ss-skill-improver",
+    "./ss-specflow"
+  ],
+  "interface": {
+    "displayName": "SequenceStream Skills",
+    "shortDescription": "Seven SequenceStream skills for product requirements, architecture, documentation, implementation and skill review.",
+    "developerName": "SequenceStream",
+    "category": "Developer Tools"
+  },
+  "author": {
+    "name": "SequenceStream"
+  }
+}

@@ -2,9 +2,39 @@
 
 A collection of Agent skills for development.
 
-All skills are installed via [skilladmin](https://github.com/sequencestream/skilladmin).
+## Install all skills
 
-## Skills
+The `skills@sequencestream` plugin bundles all seven skills. Choose your client and run the commands in a terminal. Register the marketplace once per client.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add sequencestream/skills
+claude plugin install skills@sequencestream
+claude plugin details skills@sequencestream
+```
+
+Start a new session and try `/skills:ss-prd`.
+
+### Codex
+
+```sh
+codex plugin marketplace add sequencestream/skills
+codex plugin add skills@sequencestream
+codex plugin list --marketplace sequencestream
+```
+
+Start a new session and select `skills:ss-prd` from the skills menu. Restart the desktop app if it was already running.
+
+### Local checkout
+
+To test an unpublished version, run the commands from the repository root and replace `sequencestream/skills` in the first command with `"$PWD"`. The plugin source is the entire checkout. Use a clean checkout to keep unrelated local files out of the plugin cache.
+
+Tested with Claude Code 2.1.287 and Codex CLI 0.172.0.
+
+## Install individual skills
+
+Use [skilladmin](https://github.com/sequencestream/skilladmin) for just the skills you need. Installing both the bundle and standalone copies can cause duplicate entries.
 
 | Skill | Intro | Install |
 |-------|-------|---------|
@@ -27,3 +57,7 @@ To hand off from PRD, pass the change directory to Specflow. Keep verbatim `requ
 Each skill installs on its own. Edit shared SDD rules in `ss-sdd/SKILL.md` and run `python3 scripts/sync_sdd.py` to refresh the autonomous copy. Edit each command's policy above the shared section.
 
 See [regression checks](evals/README.md) for package validation and model comparisons.
+
+## Maintaining the plugin
+
+Keep each skill in its existing top-level directory. Add new skill paths to the `skills` arrays in [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.codex-plugin/plugin.json](.codex-plugin/plugin.json). Bump both versions together for each release. Run `python3 evals/test_contracts.py` and `claude plugin validate .` before publishing.

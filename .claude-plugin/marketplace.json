@@ -1,0 +1,14 @@
+{
+  "name": "sequencestream",
+  "owner": {
+    "name": "SequenceStream"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Seven SequenceStream skills for product requirements, architecture, documentation, implementation and skill review."
+    }
+  ],
+  "description": "SequenceStream development skills for Claude Code."
+}

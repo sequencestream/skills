@@ -18,6 +18,25 @@ def read(skill):
 
 
 class Contracts(unittest.TestCase):
+    def test_marketplaces(self):
+        paths = sorted(f"./{p.parent.name}" for p in ROOT.glob("ss-*/SKILL.md"))
+        versions = []
+        for client, catalog, source in (
+            ("claude", ".claude-plugin", "./"),
+            ("codex", ".agents/plugins", {"source": "local", "path": "./"}),
+        ):
+            with self.subTest(client=client):
+                market = json.loads((ROOT / catalog / "marketplace.json").read_text())
+                plugin = json.loads((ROOT / f".{client}-plugin/plugin.json").read_text())
+                self.assertEqual(market["name"], "sequencestream")
+                entry, = market["plugins"]
+                self.assertEqual(entry["source"], source)
+                self.assertEqual(entry["name"], "skills")
+                self.assertEqual(plugin["name"], entry["name"])
+                self.assertCountEqual(plugin["skills"], paths)
+                versions.append(plugin["version"])
+        self.assertEqual(len(set(versions)), 1)
+
     def test_packages(self):
         index = (ROOT / "README.md").read_text()
         for folder in ROOT.glob("ss-*/"):
