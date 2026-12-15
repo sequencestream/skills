@@ -26,6 +26,11 @@ class Release(unittest.TestCase):
                 manifest = json.loads(z.read("manifest.json"))
                 self.assertEqual(manifest["source"]["commit"], commit)
                 self.assertEqual(manifest["version"], "test")
+                for skill in manifest["skills"]:
+                    front = z.read(skill["path"] + "SKILL.md").decode().split("\n---\n", 1)[0]
+                    self.assertIn("name: " + skill["name"], front.splitlines())
+                    self.assertEqual(skill["version"], skill["pluginVersion"])
+                    self.assertIn('\nmetadata:\n  version: "' + skill["version"] + '"', front)
                 paths = subprocess.check_output(
                     ["git", "ls-tree", "-r", "--name-only", "-z", commit]
                 ).decode().split("\0")

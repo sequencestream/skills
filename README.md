@@ -72,7 +72,7 @@ make package REV=HEAD VERSION=1.0.0-rc1 DIST=build
 
 The default output is `dist/sequencestream-<version>.zip` and its `.sha256` checksum.
 The ZIP contains `manifest.json` and each registered skill under `skills/<name>/`.
-Skills inherit the shared plugin version. `VERSION` overrides only the bundle version.
+The packager generates the `metadata` block in each archived `SKILL.md` and sets `metadata.version` to the shared plugin version. Leave this block out of source files. `VERSION` overrides only the bundle version.
 Use `REV` to select a commit, tag or branch and `DIST` to change the output directory.
 Run `make clean` with the same `DIST` to remove the release archives and checksums.
 

@@ -15,6 +15,19 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+def release_entry(data, name, version):
+    """Add the shared plugin version to the archive's Mobius front matter."""
+    text = data.decode("utf-8").replace("\r\n", "\n")
+    front, end, body = text.partition("\n---\n")
+    if not end or not front.startswith("---\n"):
+        raise ValueError(f"{name}: missing SKILL.md front matter")
+    if not re.search(rf"^name: +{re.escape(name)} *$", front, re.M):
+        raise ValueError(f"{name}: SKILL.md name must match the directory")
+    if re.search(r"^metadata:", front, re.M):
+        raise ValueError(f"{name}: metadata is generated during packaging")
+    return (front + f'\nmetadata:\n  version: "{version}"' + end + body).encode()
+
+
 def package(rev, out, version):
     commit = git("rev-parse", "--verify", "--end-of-options", rev + "^{commit}").decode().strip()
     timestamp = git("show", "-s", "--format=%cI", commit).decode().strip()
@@ -29,6 +42,8 @@ def package(rev, out, version):
         not re.fullmatch(r"\./ss-[a-z0-9-]+", p) for p in paths
     ):
         raise ValueError("Expected unique top-level ./ss-* skill paths")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", plugin["version"]):
+        raise ValueError("Invalid Mobius skill version")
     version = version or plugin["version"]
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", version):
         raise ValueError(f"Invalid release version: {version!r}")
@@ -59,6 +74,8 @@ def package(rev, out, version):
         key = f"skills/{name}/SKILL.md"
         if key not in files or not files[key][1].strip():
             raise ValueError(f"Missing or empty {key}")
+        mode, data = files[key]
+        files[key] = (mode, release_entry(data, name, plugin["version"]))
         for ref in re.findall(r"references/[\w.-]+\.md", files[key][1].decode()):
             if f"skills/{name}/{ref}" not in files:
                 raise ValueError(f"Missing {name}/{ref}")
