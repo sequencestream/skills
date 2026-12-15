@@ -4,7 +4,7 @@ A collection of Agent skills for development.
 
 ## Install all skills
 
-The `skills@sequencestream` plugin bundles all seven skills. Choose your client and run the commands in a terminal. Register the marketplace once per client.
+The `skills@sequencestream` plugin bundles all eight skills. Choose your client and run the commands in a terminal. Register the marketplace once per client.
 
 ### Claude Code
 
@@ -42,6 +42,7 @@ Use [skilladmin](https://github.com/sequencestream/skilladmin) for just the skil
 | [ss-project-doc](./ss-project-doc) | Defines and maintains project-level documentation in a structured, DDD-aligned `doc/` layout (domain/design/models/api, ADRs, glossary). | `skilladmin install https://github.com/sequencestream/skills/ss-project-doc` |
 | [ss-sdd](./ss-sdd) | Coding with a human implementation checkpoint and evidence-based validation. | `skilladmin install https://github.com/sequencestream/skills/ss-sdd` |
 | [ss-sdd-auto](./ss-sdd-auto) | Runs authorized coding tasks autonomously with risk checks. | `skilladmin install https://github.com/sequencestream/skills/ss-sdd-auto` |
+| [ss-human-read](./ss-human-read) | Leads with the answer, illustrates relationships with diagrams and summarizes comparisons in tables. | `skilladmin install https://github.com/sequencestream/skills/ss-human-read` |
 | [ss-prd](./ss-prd) | Product design skill — designs around system roles & responsibilities, dictionaries, models & attributes, states & transitions, processes & rules, applications, and page structures. No code involved. | `skilladmin install https://github.com/sequencestream/skills/ss-prd` |
 | [ss-architecture](./ss-architecture) | Designs and reviews software architecture for extensibility, simplicity and elegance using concrete change scenarios. | `skilladmin install https://github.com/sequencestream/skills/ss-architecture` |
 | [ss-specflow](./ss-specflow) | Delivers requirements with risk-based review, tests, documentation and session recovery. | `skilladmin install https://github.com/sequencestream/skills/ss-specflow` |

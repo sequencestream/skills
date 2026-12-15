@@ -7,7 +7,7 @@
     {
       "name": "skills",
       "source": "./",
-      "description": "Seven SequenceStream skills for product requirements, architecture, documentation, implementation and skill review."
+      "description": "SequenceStream skills for requirements, architecture, documentation, implementation, readable summaries and skill review."
     }
   ],
   "description": "SequenceStream development skills for Claude Code."

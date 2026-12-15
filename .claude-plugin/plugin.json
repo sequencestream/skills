@@ -1,9 +1,10 @@
 {
   "name": "skills",
   "version": "1.0.0",
-  "description": "Seven SequenceStream skills for product requirements, architecture, documentation, implementation and skill review.",
+  "description": "SequenceStream skills for requirements, architecture, documentation, implementation, readable summaries and skill review.",
   "skills": [
     "./ss-architecture",
+    "./ss-human-read",
     "./ss-prd",
     "./ss-project-doc",
     "./ss-sdd",
