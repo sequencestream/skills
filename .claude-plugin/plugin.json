@@ -8,9 +8,7 @@
     "./ss-prd",
     "./ss-project-doc",
     "./ss-sdd",
-    "./ss-sdd-auto",
-    "./ss-skill-improver",
-    "./ss-specflow"
+    "./ss-skill-improver"
   ],
   "author": {
     "name": "SequenceStream"
