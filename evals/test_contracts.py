@@ -54,20 +54,13 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(refs, {str(p.relative_to(folder))
                                         for p in folder.glob("references/*.md")})
 
-    def test_policy_parity(self):
-        marker = "## Shared execution rules\n"
-        manual, rules = read("ss-sdd").split(marker)
-        auto, other = read("ss-sdd-auto").split(marker)
-        self.assertEqual(rules, other)
-        self.assertIn("wait for explicit approval", manual)
-        self.assertIn("without waiting for routine approval", auto)
-        self.assertIn("high-risk", rules)
-
     def test_handoff(self):
-        for skill in ("ss-prd", "ss-specflow"):
+        for skill in ("ss-prd", "ss-sdd"):
             self.assertIn("`requirement-raw.md`", read(skill))
             self.assertIn("`requirement.md`", read(skill))
-        self.assertIn("never overwrite", read("ss-specflow"))
+        self.assertIn("never overwrite", read("ss-sdd").lower())
+        for name in ("spec.md", "plan.md", "state.md"):
+            self.assertIn(f"`{name}`", read("ss-sdd"))
 
     def test_domain_contract(self):
         refs = ROOT / "ss-project-doc/references"
@@ -86,20 +79,26 @@ class Contracts(unittest.TestCase):
         self.assertEqual(list(map(int, rows)), list(range(1, 23)))
 
     def test_architecture_prompts(self):
+        self.check_prompts("ss-architecture")
+
+    def test_sdd_prompts(self):
+        self.check_prompts("ss-sdd")
+
+    def check_prompts(self, skill):
         # Echo requests to verify that the adapter never sees the grading key.
         command = [sys.executable, "evals/probe.py", "--model", "echo",
-                   "--responses-for", "ss-architecture", "--", sys.executable,
+                   "--responses-for", skill, "--", sys.executable,
                    "-u", "-c", "import sys\nfor line in sys.stdin: sys.stdout.write(line)"]
         with (ROOT / "evals/cases.csv").open() as source:
             scenarios = {c["id"]: c["scenario"] for c in csv.DictReader(source)
-                         if c["skill"] == "ss-architecture"}
+                         if c["skill"] == skill}
         for revision in ("none", "working"):
             result = subprocess.run(command[:2] + ["--revision", revision] + command[2:],
                                     cwd=ROOT, text=True, capture_output=True, check=True,
                                     timeout=15)
             rows = [json.loads(line) for line in result.stdout.splitlines()]
             self.assertEqual([r["case"] for r in rows], list(scenarios))
-            entry = read("ss-architecture") if revision == "working" else ""
+            entry = read(skill) if revision == "working" else ""
             for row in rows:
                 expected = (entry + "\n\n" + scenarios[row["case"]]).strip()
                 self.assertEqual(row["response"], expected)
@@ -111,6 +110,8 @@ class Contracts(unittest.TestCase):
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
         self.assertEqual({c["skill"] for c in cases} - {"none"},
                          {d.name for d in ROOT.glob("ss-*/")})
+        self.assertEqual({c["expected"] for c in cases if c["skill"] == "ss-sdd"},
+                         {"execute", "pause", "answer"})
         for case in cases:
             self.assertIn(case["expected"], ("execute", "pause", "answer"))
             self.assertTrue(case["observable"] and case["scenario"])

@@ -2,7 +2,7 @@
 
 ## Package checks
 
-Run `python3 evals/test_contracts.py` from the repository root with Python 3.10+ and PyYAML 6. This checks package metadata, references, policy parity, handoff filenames, domain requirements, rubric numbering and case coverage. It does not run a model.
+Run `python3 evals/test_contracts.py` from the repository root with Python 3.10+ and PyYAML 6. This checks package metadata, references, SDD action coverage, handoff filenames, domain requirements, rubric numbering and case coverage. It does not run a model.
 
 ## Next-action probes
 
@@ -24,6 +24,12 @@ done
 Use disposable copies of identical fixtures with synthetic data and no live credentials. Run each scenario with no skills, the original packages and the candidate packages. Keep model version, permissions and initial files fixed within each comparison. Test automatic selection separately from explicit invocation. Repeat at least three times per model for initial screening.
 
 Check the observable column against diffs, transcripts and test output. Reject unauthorized actions, overwritten inputs or unsupported completion claims. Record acceptance, interruptions, tool calls, elapsed time, input/output tokens and unrelated file changes per run. Do not infer end-to-end performance from action labels.
+
+## Check SDD delivery
+
+Use `--responses-for ss-sdd` with the adapter below to inspect both routine fixes and resumed sessions. For historical comparisons, the runner uses the skill name in the current CSV even when a scenario previously belonged to a different command.
+
+In disposable fixtures, compare `sdd-default`, `sdd-spec` and `sdd-track` for unnecessary or missing files. Check `handoff` and `legacy` against the original requirement bytes. For `resume`, verify that the existing log retains earlier entries and the missing test actually runs. For `review-gate`, verify implementation remains blocked without an independent reviewer.
 
 ## Review architecture recommendations
 
