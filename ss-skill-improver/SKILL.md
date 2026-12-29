@@ -1,6 +1,6 @@
 ---
 name: ss-skill-improver
-version: 1.1.0
+version: 1.2.0
 description: Audits existing SKILL.md files for quality and unnecessary instructions. Revises approved findings only. Skip new skill creation.
 ---
 
