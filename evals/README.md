@@ -27,7 +27,7 @@ Check the observable column against diffs, transcripts and test output. Reject u
 
 ## Check SDD delivery
 
-Use `--responses-for ss-sdd` with the adapter below to inspect both routine fixes and resumed sessions. For historical comparisons, the runner uses the skill name in the current CSV even when a scenario previously belonged to a different command.
+Use `--responses-for ss-sdd` with the adapter below to inspect both routine fixes and resumed sessions. For historical comparisons, the runner uses the skill name in the current CSV.
 
 In disposable fixtures, compare `sdd-default`, `sdd-spec` and `sdd-track` for unnecessary or missing files. Check `handoff` and `legacy` against the original requirement bytes. For `resume`, verify that the existing log retains earlier entries and the missing test actually runs. For `review-gate`, verify implementation remains blocked without an independent reviewer.
 

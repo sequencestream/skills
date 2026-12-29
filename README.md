@@ -51,8 +51,6 @@ See each skill's `README.md` and `SKILL.md` for full details.
 
 Use `ss-prd` for product decisions, `ss-architecture` for structural decisions and `ss-project-doc` for durable project knowledge. Use `ss-sdd` for implementation, verification and delivery. Pass a change directory to continue a PRD handoff or resume a previous session. [Session files](./ss-sdd/README.md#handoff-and-recovery) are maintained as needed.
 
-**SDD migration** — Replace `/ss-sdd-auto` and `/ss-specflow` with `/ss-sdd`. Implementation now proceeds within scope by default. See [migration notes](./ss-sdd/README.md#migration-from-110) for approval and documentation options.
-
 See [regression checks](evals/README.md) for package validation and model comparisons.
 
 ## Package the skills
