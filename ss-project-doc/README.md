@@ -1,26 +1,13 @@
-# project-doc
+# ss-project-doc
 
-**project-doc** defines and maintains the project-level documentation using a structured, DDD-aligned directory layout.
+Maintain durable project knowledge with the fewest useful files. [Instructions](./SKILL.md)
 
-This skill enforces:
-- **Separation of concerns**: `<domain>.md` (behavior), `<domain>-design.md` (design), `<domain>-models.md` (entities), api/ (contracts)
-- **Single source of truth**: `doc/` for current state, `archived/` for deprecated content
-- **Consistency across domains**: every domain follows the same document structure
-
-## Install
-
-Requires [skilladmin](https://github.com/sequencestream/skilladmin).
-
-```bash
+```sh
 skilladmin install https://github.com/sequencestream/skills/ss-project-doc
 ```
 
+```text
+/ss-project-doc Document setup for this CLI in the existing README.
+```
 
-## Usage
-
-Once installed, the skill activates automatically when you ask about specifications, specs, domains, ADRs, or related topics. For example:
-
-- "Initialize the doc directory for this project"
-- "Add a domain for order management"
-- "Create an ADR for using PostgreSQL"
-- "Update the non-functional requirements for performance"
+Use a single README for a small project. Keep existing layouts. Split topics only when necessary. ADRs require approval before writing.

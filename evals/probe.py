@@ -1,5 +1,3 @@
-"""Score next actions or collect recommendations through a JSON Lines model adapter."""
-
 import argparse
 import csv
 import json
@@ -16,7 +14,6 @@ def instructions(skill, revision):
     path = f"{skill}/SKILL.md"
     if revision == "working":
         return (ROOT / path).read_text()
-    # Earlier revisions may predate a skill. Compare against an empty entry.
     if not subprocess.check_output(["git", "ls-tree", "--name-only", revision, "--", path],
                                    cwd=ROOT, text=True):
         return ""
@@ -36,7 +33,7 @@ pause = stop for missing approval, input or reviewer before the gated action
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Score actions or collect responses via JSON Lines.")
     parser.add_argument("--model", required=True)
     parser.add_argument("--revision", default="working", help="working, none or a Git revision")
     parser.add_argument("--responses-for", metavar="SKILL",

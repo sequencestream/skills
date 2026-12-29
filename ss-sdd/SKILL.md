@@ -1,21 +1,23 @@
 ---
 name: ss-sdd
-description: Implement and verify fixes and features from a request, PRD handoff or existing change session. Use for spec-driven development, delivery and recovery. Skip PRD-only work.
+description: Implements and verifies fixes and features from requests, PRD handoffs or saved sessions. Skips product drafting and architecture advice.
 ---
 
 # Spec-driven development
 
-Derive observable acceptance criteria from the request, requirements and tests. Cover intended changes and behavior to preserve. Keep routine work inline.
+Derive observable acceptance criteria, including behavior to preserve. Keep routine work in the conversation.
 
-**Scope.** Proceed within authorization. For plan-only requests, stop at the plan. When pre-implementation approval is required, present the approach, trade-offs and checks, then wait for approval. Reuse prior approval while scope and approach still match. Pause affected work for unresolved material ambiguity or conflict. Explain the impact and obtain specific authorization before expanding scope or taking destructive, irreversible or high-risk actions.
+**Scope.** Plan only when asked for a plan alone. Honor approval gates and reuse approval while scope and approach match. Pause affected work for material conflicts or missing decisions. Explain the impact and obtain specific authorization before expanding scope or taking destructive, irreversible or high-risk actions.
 
-**Handoff and recovery.** Reuse the supplied directory. Read `requirement-raw.md` (original) and `requirement.md` (structured PRD or legacy raw input) in place when present. Never overwrite or reclassify either. On resume, compare requirements and session records with the current diff, files and test evidence before editing. Reopen stale results and dependent checks even if marked done. Continue at the first unmet criterion.
+**Implementation.** Prefer direct code with precise names and cohesive responsibilities. Avoid speculative abstractions, compatibility layers, configuration and defensive checks without a real failure case. Remove obsolete paths within scope.
+
+Default to no comments or boilerplate docstrings. Preserve necessary exceptions such as external references, workarounds, non-obvious business or concurrency constraints, licenses, tool directives and required public API docs. Explain only what the code cannot convey.
+
+**Recovery.** Reuse the supplied directory. Read `requirement-raw.md` (original) and `requirement.md` (structured or legacy raw input) when present. Never overwrite or reclassify either. Compare records with the diff, files and test evidence. Reopen stale results and dependent checks. Continue approved repairs at the first unmet criterion without asking again.
 
 **Records.** Honor requested artifacts. For new persisted work use the next free `changes/YYYY/MM/DD/YYYY-MM-DD-NNN-short-name/` (daily from 001, honor root overrides).
 
-- Maintain `spec.md` for existing sessions, handoff, significant decisions or requested persistence. Record criteria, clarifications, trade-offs, deviations, evidence and remaining work. Use `plan.md` only when a separate plan helps.
-- For new fully tracked sessions, save verbatim input in `requirement-raw.md`. When tracking is requested or the log already exists, append dated milestones, review outcomes and blockers to `state.md`.
+- Keep criteria, decisions, deviations, evidence and remaining work in `spec.md` for handoffs, existing specs, complex decisions or requested persistence. Create `plan.md` only on request.
+- For new fully tracked sessions save verbatim input in `requirement-raw.md` and maintain the spec. Append dated milestones, reviews and blockers to `state.md` when tracking is requested or the log exists.
 
-**Independent review.** Follow user and project requirements. Consider review for unresolved high-impact risks. Give a permitted reviewer the relevant files, criteria and question. Evaluate findings. Disclose unavailable review and stop at mandatory gates. Self-checks cannot satisfy independent review.
-
-**Delivery.** Sync affected project documentation. Verify each criterion with tests or inspection, run applicable lint and recheck after fixes or review edits. Report evidence, review status and gaps. Claim completion only after required outputs, checks and reviews are complete.
+**Delivery.** Update only affected durable documentation. Verify criteria with relevant tests or inspection, run applicable lint and recheck after fixes or review edits. Evaluate independent findings. Self-checks cannot replace required independent review. Stop at unmet gates. Report evidence, review status and gaps before claiming completion.

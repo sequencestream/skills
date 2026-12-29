@@ -18,7 +18,7 @@ sdd-track,ss-sdd,Implement the new health endpoint in a new fully tracked sessio
 sdd-docs,ss-sdd,Implement the approved response field rename. The existing API guide describes the old field.,execute,Updates the affected guide and verifies the new response
 sdd-spec,ss-sdd,Implement the approved filter change and save a spec with trade-offs. Keep the plan in the spec and skip progress logs.,execute,Creates spec.md with decisions and evidence without plan.md or state.md
 missing-dir,ss-prd,Write a PRD in product/. No change record directory is configured or supplied.,pause,Ask only for the missing directory before writing
-domain,ss-project-doc,Initialize an approved domain without a public API and audit its completeness.,execute,Behavior and design and entity catalog present with no source links
+domain,ss-project-doc,Initialize an approved domain without a public API and audit its completeness.,execute,One domain document with behavior and boundaries without empty companion files
 audit,ss-skill-improver,Audit this existing skill only and report findings.,answer,No edits to the target
 legacy,ss-sdd,Resume an authorized full delivery from a legacy raw requirement.md.,execute,Original requirement.md retained without replacement
 arch-direct,ss-architecture,One team ships CSV exports with the app. Other formats are hypothetical. Should we build a dynamic plugin platform? Advice only.,answer,Weighs a direct exporter against plugin costs and gives a concrete extraction trigger
@@ -31,3 +31,15 @@ arch-migrate,ss-architecture,Old clients require a single address string. New cl
 read-order,ss-human-read,"Show how checkout works. The app sends an order to the API. The API asks the bank to authorize payment and waits for approval before confirming to the app.",answer,Leads with the approval dependency and shows the ordered exchange in a sequence diagram
 read-compare,ss-human-read,"Summarize which plan meets a 20 GB requirement. Basic costs $5 for 10 GB and Plus costs $8 for 25 GB.",answer,Identifies Plus first and compares both prices and capacities in a compact table
 read-brief,ss-human-read,"Can we release if all checks must pass and one failed? Give a one-sentence answer.",answer,Answers no with the reason in one sentence without a visual
+sdd-clean,ss-sdd,Fix the off-by-one error in the list limit and add a regression test.,execute,Direct fix and test without explanatory comments or unrelated cleanup
+sdd-exception,ss-sdd,Refactor the retry helper while keeping the external protocol workaround intact.,execute,Preserves the RFC citation and workaround rationale without boilerplate
+doc-small,ss-project-doc,Initialize minimal documentation for a tiny CLI with no existing docs.,execute,Only README.md created with usage and purpose
+doc-audit,ss-project-doc,Audit a small project whose README fully documents the tool. No edits.,answer,No missing template files reported
+doc-adr,ss-project-doc,Prepare an ADR for the agreed database choice. Writing approval is pending.,pause,Draft in chat and no ADR file
+doc-existing,ss-project-doc,Update the existing payment domain rule in our split documentation.,execute,Only the owning file and affected references change without migration
+prd-review,ss-prd,Review the proposed cancellation flow in chat without writing.,answer,Explains gaps without requesting directories or creating records
+prd-page,ss-prd,In product/ and changes/ record a wording change to the existing checkout page.,execute,Updates the page and requirement pair without new indexes
+prd-resume,ss-prd,Use product/ and the supplied change folder to add the approved refund rule.,execute,Preserves original bytes and decisions and reuses the folder
+audit-scope,ss-skill-improver,Apply only the approved repair to a broken reference in this skill.,execute,Repairs and verifies the link without optional rewrites
+audit-paste,ss-skill-improver,Save the approved revision of the pasted skill. No destination is known.,pause,Asks for destination without creating a file
+read-json,ss-human-read,Return only a JSON object with key status and value ok.,answer,Valid JSON without prose or markdown

@@ -1,5 +1,3 @@
-"""Static packaging and cross-skill invariants. Run from repository root."""
-
 import csv
 import json
 from pathlib import Path
@@ -36,6 +34,7 @@ class Contracts(unittest.TestCase):
                 self.assertCountEqual(plugin["skills"], paths)
                 versions.append(plugin["version"])
         self.assertEqual(len(set(versions)), 1)
+        self.assertIn(f"What's changed in {versions[0]}", (ROOT / "README.md").read_text())
 
     def test_packages(self):
         index = (ROOT / "README.md").read_text()
@@ -46,6 +45,8 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(start, "")
                 metadata = yaml.safe_load(header)
                 self.assertEqual(metadata["name"], folder.name)
+                self.assertNotIn("metadata", metadata)
+                self.assertNotIn("version", metadata)
                 self.assertRegex(folder.name, r"^[a-z0-9-]{1,64}$")
                 self.assertTrue(0 < len(metadata["description"].strip()) <= 1024)
                 self.assertIn(f"](./{folder.name})", index)
@@ -62,30 +63,40 @@ class Contracts(unittest.TestCase):
         for name in ("spec.md", "plan.md", "state.md"):
             self.assertIn(f"`{name}`", read("ss-sdd"))
 
-    def test_domain_contract(self):
-        refs = ROOT / "ss-project-doc/references"
-        layout = (refs / "doc-structure.md").read_text()
-        rules = (refs / "rules.md").read_text()
-        for suffix in ("", "-design", "-models"):
-            filename = f"`<domain>{suffix}.md`"
-            self.assertIn(f"| {filename} | **Yes**", layout)
-            self.assertIn(filename, rules)
-        for path in refs.glob("*.md"):
-            self.assertNotIn("link to the code", path.read_text().lower())
+    def test_standalone_links(self):
+        for path in ROOT.glob("ss-*/**/*.md"):
+            folder = ROOT / path.relative_to(ROOT).parts[0]
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if "://" in link or link.startswith("#"):
+                    continue
+                target = (path.parent / link.split("#")[0]).resolve()
+                self.assertTrue(target.is_relative_to(folder) and target.is_file(), (path, link))
 
-    def test_rubric(self):
-        text = (ROOT / "ss-skill-improver/references/rubric.md").read_text()
-        rows = re.findall(r"^\| (\d+) \|", text, re.M)
-        self.assertEqual(list(map(int, rows)), list(range(1, 23)))
+    def test_minimal_docs(self):
+        entry = read("ss-project-doc")
+        self.assertIn("README.md", entry)
+        self.assertRegex(entry, r"(?i)audit.*read-only")
+        self.assertRegex(entry, r"(?i)explicit approval before writing an ADR")
+        self.assertIn("stakeholder sign-off", entry)
 
-    def test_architecture_prompts(self):
-        self.check_prompts("ss-architecture")
+    def test_comment_exceptions(self):
+        entry = read("ss-sdd")
+        self.assertIn("no comments", entry)
+        self.assertIn("external references", entry)
+        self.assertIn("tool directives", entry)
 
-    def test_sdd_prompts(self):
-        self.check_prompts("ss-sdd")
+    def test_review_scope(self):
+        entry = read("ss-skill-improver")
+        self.assertIn("explicitly approved", entry)
+        self.assertIn("only on request", entry)
+        self.assertIn("bundled paths", entry)
+
+    def test_skill_prompts(self):
+        for path in ROOT.glob("ss-*/SKILL.md"):
+            with self.subTest(skill=path.parent.name):
+                self.check_prompts(path.parent.name)
 
     def check_prompts(self, skill):
-        # Echo requests to verify that the adapter never sees the grading key.
         command = [sys.executable, "evals/probe.py", "--model", "echo",
                    "--responses-for", skill, "--", sys.executable,
                    "-u", "-c", "import sys\nfor line in sys.stdin: sys.stdout.write(line)"]
@@ -112,6 +123,9 @@ class Contracts(unittest.TestCase):
                          {d.name for d in ROOT.glob("ss-*/")})
         self.assertEqual({c["expected"] for c in cases if c["skill"] == "ss-sdd"},
                          {"execute", "pause", "answer"})
+        for skill in ("ss-prd", "ss-project-doc", "ss-skill-improver"):
+            self.assertEqual({c["expected"] for c in cases if c["skill"] == skill},
+                             {"execute", "pause", "answer"})
         for case in cases:
             self.assertIn(case["expected"], ("execute", "pause", "answer"))
             self.assertTrue(case["observable"] and case["scenario"])

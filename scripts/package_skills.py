@@ -1,5 +1,3 @@
-"""Build a SequenceStream skills release from a Git commit."""
-
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -16,7 +14,6 @@ def git(*args):
 
 
 def release_entry(data, name, version):
-    """Add the shared plugin version to the archive's Mobius front matter."""
     text = data.decode("utf-8").replace("\r\n", "\n")
     front, end, body = text.partition("\n---\n")
     if not end or not front.startswith("---\n"):
@@ -110,7 +107,7 @@ def package(rev, out, version):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Package skills from a Git commit.")
     parser.add_argument("--rev", default="HEAD")
     parser.add_argument("--out", type=Path, default=Path("dist"))
     parser.add_argument("--version")

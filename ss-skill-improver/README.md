@@ -1,20 +1,13 @@
-# Skill Improver
+# ss-skill-improver
 
-Audits existing skills against 22 criteria, including unnecessary instructions and model-dependent assumptions. Scores the target across name, description, scope, clarity, examples, safety, and progressive disclosure. Default behavior audits and lists improvements; rewriting only after user approval.
+Audit an existing skill and revise only explicitly approved findings. [Instructions](./SKILL.md)
 
-See [`SKILL.md`](./SKILL.md) for the full skill definition.
-
-## Install
-
-Installed via [skilladmin](https://github.com/sequencestream/skilladmin).
-
-```bash
+```sh
 skilladmin install https://github.com/sequencestream/skills/ss-skill-improver
 ```
 
-## Usage
+```text
+/ss-skill-improver Review ./ss-prd/SKILL.md for redundant instructions.
+```
 
-```
-/ss-skill-improver <path-to-SKILL.md>
-/ss-skill-improver <skill-name>
-```
+Supply a file, directory, installed name or pasted text. Ask for a full assessment to see all six dimensions.

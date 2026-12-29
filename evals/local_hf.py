@@ -1,5 +1,3 @@
-"""Example text adapter for a locally cached Hugging Face chat model."""
-
 import json
 import sys
 
