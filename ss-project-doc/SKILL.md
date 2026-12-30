@@ -19,6 +19,7 @@ Update the existing source of truth in place. Preserve local conventions and lin
 
 - State the business rule once. Include exceptions, prohibited outcomes or measurable limits when they affect behavior. Flag unknown targets instead of inventing numbers.
 - Preserve public contracts and compatibility guarantees. Reference the authoritative specification.
+- Keep confirmed architecture boundaries, core model relationships and the reasons for lasting data constraints.
 - Record consequential trade-offs and conditions for revisiting them.
 
 Check changed claims against available evidence and verify affected links. Fix inconsistencies within scope. Report unresolved conflicts and missing inputs. Archive deprecated material instead of deleting it.
